@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You - Rubies</title>
+    <!-- الأيقونات من Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- الخطوط المستخدمة -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* إعدادات الألوان والخطوط العامة */
+        :root {
+            --primary-color: #f04a81; /* اللون الوردي من اللوجو */
+            --bg-color: #fcfbf9;      /* خلفية كريمية فاتحة */
+            --text-dark: #444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(240, 74, 129, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* طبقة اللوجو */
+        #logo-container {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease;
+            margin-bottom: 20px;
+            padding-top: 10px;
+        }
+
+        .logo-img {
+            max-width: 180px;
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            /* مظهر بسيط للوجو */
+        }
+
+        /* نصوص الشكر */
+        #thanks-text {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease;
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        #thanks-text h1 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--primary-color);
+            font-size: 26px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        #thanks-text p {
+            font-size: 18px;
+            color: #777;
+        }
+
+        /* زر الفيدباك (يقود لانستجرام) */
+        #feedback-btn {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease;
+            display: inline-block;
+            text-decoration: none;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 18px;
+            box-shadow: 0 4px 15px rgba(240, 74, 129, 0.3);
+            margin-top: 10px;
+            margin-bottom: 40px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #feedback-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(240, 74, 129, 0.4);
+        }
+
+        /* قسم السوشيال ميديا */
+        #social-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease;
+            border-top: 1px solid #eee;
+            padding-top: 25px;
+        }
+
+        #social-section p {
+            font-size: 16px;
+            color: #888;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 15px;
+            background-color: #f5f5f5;
+            color: #555;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn i {
+            font-size: 20px;
+        }
+
+        /* ألوان السوشيال ميديا عند التحويم */
+        .social-btn.instagram:hover {
+            background-color: #E1306C;
+            color: white;
+            transform: translateY(-3px);
+        }
+        .social-btn.facebook:hover {
+            background-color: #1877F2;
+            color: white;
+            transform: translateY(-3px);
+        }
+        .social-btn.tiktok:hover {
+            background-color: #000;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* للتجاوب مع الموبايل */
+        @media (max-width: 400px) {
+            .social-btn {
+                font-size: 13px;
+                padding: 8px 15px;
+            }
+            #thanks-text h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- اللوجو -->
+        <div id="logo-container">
+            <img src="https://ik.imagekit.io/fojb8puzo/Rubies%20Logo%201.png?updatedAt=1782599805895" alt="Rubies Logo" class="logo-img">
+        </div>
+
+        <!-- نص الشكر -->
+        <div id="thanks-text">
+            <h1>Thank you for your trust <3</h1>
+            <p>We really appreciate your support!</p>
+        </div>
+
+        <!-- زر التقييم -> يقوم بفتح شات الانستجرام -->
+        <!-- رابط الانستجرام المباشر للمحادثة -->
+        <a href="https://ig.me/m/_rubies___" target="_blank" id="feedback-btn">
+            Give us a feedback ✨
+        </a>
+
+        <!-- قسم المتابعة -->
+        <div id="social-section">
+            <p>Please follow us 📲</p>
+            <div class="social-links">
+                <a href="https://www.instagram.com/_rubies___" target="_blank" class="social-btn instagram">
+                    <i class="fab fa-instagram"></i> Instagram
+                </a>
+                <a href="https://www.facebook.com/groups/1544100876304746/" target="_blank" class="social-btn facebook">
+                    <i class="fab fa-facebook-f"></i> Facebook
+                </a>
+                <a href="https://www.tiktok.com/@rubies.eg?_r=1" target="_blank" class="social-btn tiktok">
+                    <i class="fab fa-tiktok"></i> TikTok
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- السكربت الخاص بالتسلسل الحركي -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // توقيت ظهور العناصر بالمللي ثانية
+            setTimeout(() => {
+                document.getElementById('logo-container').style.opacity = '1';
+                document.getElementById('logo-container').style.transform = 'translateY(0)';
+            }, 200); // يظهر اللوجو بعد نصف ثانية
+
+            setTimeout(() => {
+                document.getElementById('thanks-text').style.opacity = '1';
+                document.getElementById('thanks-text').style.transform = 'translateY(0)';
+            }, 1500); // تظهر رسالة الشكر
+
+            setTimeout(() => {
+                document.getElementById('feedback-btn').style.opacity = '1';
+                document.getElementById('feedback-btn').style.transform = 'translateY(0)';
+            }, 2800); // يظهر زر التقييم
+
+            setTimeout(() => {
+                document.getElementById('social-section').style.opacity = '1';
+                document.getElementById('social-section').style.transform = 'translateY(0)';
+            }, 4000); // تظهر روابط المتابعة
+        });
+    </script>
+</body>
+</html>
